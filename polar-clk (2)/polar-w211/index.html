@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Polar CLK: winter night drive</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="error" role="alert" hidden></div>
+<div id="loading" style="position:fixed;bottom:40%;width:100%;text-align:center;z-index:5"></div>
+<div id="rotate">Turn your phone sideways for the best view</div>
+<div id="menu" class="screen">
+ <h1>Polar CLK</h1><p>A night drive through the snow</p>
+ <button id="start">Start driving</button>
+ <button id="restart">Restart drive</button>
+ <button data-p="garage">Garage</button>
+ <button data-p="settings">Settings</button>
+ <button data-p="about">About</button>
+ <div class="panel" id="garage">Paint: <select id="paint"><option value="0x202328">Graphite grey</option><option value="0x8a0d14">Red</option><option value="0x0d2c5c">Blue</option><option value="0xd8dde2">White</option></select></div>
+ <div class="panel" id="settings">Graphics: <select id="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2" selected>High</option><option value="3">Ultra</option></select><br>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6"></div>
+ <div class="panel" id="about">Keys: W/↑ gas, S/↓ brake, A D/← → steer, Space handbrake, G gear D/R/N, C camera, Q E signals, Esc menu. Free camera: WASD flies, drag to look, arrows drive.<br>R reset. Unofficial fan project, not affiliated with Mercedes-Benz.<br>Car: "2003 Mercedes-Benz CLK 55 AMG" by Ddiaz Design, CC BY-NC-SA 4.0, repainted and rigged.</div>
+</div>
+<div id="hud" hidden>
+ <div class="top"><button data-tap="Escape">Pause</button><button data-tap="KeyC">Camera</button><button data-tap="KeyG" id="gearBtn">Gear D</button><button data-tap="KeyQ">◀ Signal</button><button data-tap="KeyE">Signal ▶</button></div>
+ <output id="info"></output>
+ <div class="pad left"><button data-hold="ArrowLeft">◀</button><button data-hold="ArrowRight">▶</button></div>
+ <div class="pad right"><button data-hold="Space">Hand brake</button><button data-hold="ArrowDown">Brake</button><button data-hold="ArrowUp">Gas</button></div>
+</div>
+<script>
+function fail(m){var e=document.getElementById('error');e.textContent=m;e.hidden=false}
+addEventListener('error',function(e){if(e.message)fail(window.THREE?'The game hit an error: '+e.message:'Three.js did not load. Check your internet connection and reload.')});
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="game.js"></script><script src="car-clk.js"></script><script src="scenery.js"></script></body></html>
